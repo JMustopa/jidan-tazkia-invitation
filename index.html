@@ -722,6 +722,20 @@
         transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.3, 1);
       }
       .s6-qr-backdrop.is-show .s6-qr-card { transform: translateY(0); }
+      /* Inline RSVP error note (element created by the wiring only
+         if a submit fails with the vendor fallback switched off);
+         sits under the Submit button, aligned with the fields. */
+      .s6-error {
+        position: absolute;
+        left: 16.6%;
+        top: 86.5%;
+        width: 66.8%;
+        margin: 0;
+        font-size: 3.4cqw;
+        font-weight: 600;
+        color: #b3261e;
+        text-align: center;
+      }
       .s6-qr-card h3 {
         margin: 0 0 4.5cqw;
         font-size: 6.4cqw;
@@ -1288,8 +1302,8 @@
         <div class="s6-qr-backdrop" id="qrBackdrop" aria-hidden="true">
           <div class="s6-qr-card" role="dialog" aria-modal="false" aria-label="Your QR Code">
             <h3>Your QR Code</h3>
-            <img class="qr-img" src="data:image/webp;base64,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" alt="QR code untuk check-in tamu" />
-            <p class="qr-code">N2Q0EW</p>
+            <img class="qr-img" id="qrImg" src="data:image/webp;base64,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" alt="QR code untuk check-in tamu" />
+            <p class="qr-code" id="qrCodeText">N2Q0EW</p>
             <p class="qr-name" id="qrGuestName"></p>
             <p class="qr-att" id="qrAttendance"></p>
             <p class="qr-note">Show this QR code at the venue entrance.</p>
@@ -1437,6 +1451,48 @@
           var to = new URLSearchParams(window.location.search).get('to');
           if (to && to.trim()) guestName.textContent = to.trim();
         } catch (e) { /* keep dummy name */ }
+
+        /* ---------- RSVP wiring (2026-12-05) — PART A: ?code= ----------
+           Registered-guest links (?code=XXXXXX, the clone equivalent of
+           the vendor's /<code> path): fetch the guest from the vendor
+           API and prefill the form, remembering the record id so the
+           submit below updates that record (PUT) instead of creating a
+           new one (POST). Unknown codes fall through to the fresh-form
+           POST flow. Fallback is ON (J approved proceeding 2026-12-05):
+           if the API ever fails on submit, the guest is sent to the
+           original vendor invitation so they can still RSVP. */
+        var VENDOR_API = 'https://senvisual.webinvit.id';
+        var INVITATION_ID = 946482;
+        var FALLBACK_TO_VENDOR = true;
+        var rsvpGuestId = null; /* vendor guest record id, e.g. 6567778 */
+        var rsvpGuestCode = null; /* 6-char code, e.g. "N2Q0EW" */
+        try {
+          var codeParam = new URLSearchParams(window.location.search).get('code');
+          if (codeParam && /^[A-Za-z0-9]{6}$/.test(codeParam.trim())) {
+            rsvpGuestCode = codeParam.trim().toUpperCase();
+            fetch(VENDOR_API + '/api/guest-books/code/' + rsvpGuestCode +
+                  '?invitation_id=' + INVITATION_ID)
+              .then(function (r) { return r.json(); })
+              .then(function (res) {
+                var g = res && res.data;
+                if (!g) return;
+                rsvpGuestId = g.id || null;
+                if (g.name) {
+                  guestName.textContent = g.name;
+                  if (rsvpName) rsvpName.value = g.name;
+                }
+                if (g.phone && rsvpPhone) rsvpPhone.value = g.phone;
+                if (g.comment && rsvpWishes) rsvpWishes.value = g.comment;
+                if (g.attendance && rsvpAttend) {
+                  rsvpAttend.value = g.attendance; /* "Hadir" | "Tidak Hadir" */
+                  if (attendText) {
+                    attendText.textContent = g.attendance === 'Hadir' ? 'Yes' : 'No';
+                  }
+                }
+              })
+              .catch(function () { /* unknown code: fall through to POST flow */ });
+          }
+        } catch (e) { /* keep the ?to= / fresh-form behaviour */ }
 
         var openRaf = 0;
 
@@ -1732,9 +1788,80 @@
             firstBad.focus({ preventScroll: true });
             return;
           }
-          qrGuestName.textContent = rsvpName.value.trim();
-          qrAttendance.textContent = rsvpAttend.value; /* Hadir | Tidak Hadir */
-          showQrCard();
+          /* ---------- RSVP wiring — PART B: real submit ----------
+             POST a new record (fresh guest) or PUT the existing one
+             (registered guest from PART A), as JSON, exactly like the
+             vendor's own RsvpComponent. On success the QR card shows
+             the code the SERVER returned, and the QR image encodes the
+             BARE code only (verified 2026-12-03: the vendor QR payload
+             is the code, not a URL). The URL is rewritten to ?code= so
+             a refresh re-prefills instead of duplicating the record. */
+          var submitBtn = document.getElementById('rsvpSubmit');
+          if (submitBtn) submitBtn.disabled = true;
+          var payload = {
+            id: rsvpGuestId, /* null for a new guest; vendor PUTs when id is set */
+            invitation_id: INVITATION_ID,
+            country_code: 62,
+            phone: rsvpPhone.value.trim(),
+            name: rsvpName.value.trim(),
+            group_name: null, /* optional vendor field; the clone design has no Grup field */
+            attendance: rsvpAttend.value, /* "Hadir" | "Tidak Hadir" */
+            comment: rsvpWishes.value.trim(),
+            guest: 1,
+            key: null,
+            custom_feedback: '[]'
+          };
+          var rsvpUrl = rsvpGuestId
+            ? VENDOR_API + '/api/guest-books/' + rsvpGuestId
+            : VENDOR_API + '/api/guest-books/' + INVITATION_ID;
+          fetch(rsvpUrl, {
+            method: rsvpGuestId ? 'PUT' : 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          })
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+              var g = res && res.data;
+              if (!g || !g.code) throw new Error('no code returned');
+              rsvpGuestId = g.id || rsvpGuestId;
+              rsvpGuestCode = g.code;
+              var qrCodeText = document.getElementById('qrCodeText');
+              var qrImg = document.getElementById('qrImg');
+              if (qrCodeText) qrCodeText.textContent = g.code;
+              if (qrImg) {
+                qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/' +
+                  '?size=240x240&margin=8&data=' + encodeURIComponent(g.code);
+                qrImg.alt = 'QR code untuk check-in tamu';
+              }
+              qrGuestName.textContent = rsvpName.value.trim();
+              qrAttendance.textContent = rsvpAttend.value; /* Hadir | Tidak Hadir */
+              try {
+                var u = new URL(window.location.href);
+                u.searchParams.set('code', g.code);
+                u.searchParams.delete('to');
+                window.history.replaceState(null, '', u.toString());
+              } catch (e) { /* URL stays as-is; QR card still shows the code */ }
+              if (submitBtn) submitBtn.disabled = false;
+              showQrCard();
+            })
+            .catch(function () {
+              if (submitBtn) submitBtn.disabled = false;
+              if (FALLBACK_TO_VENDOR) {
+                var vendorUrl = VENDOR_API + '/jidan-and-tazkia' +
+                  (rsvpGuestCode ? '/' + rsvpGuestCode : '');
+                window.location.href = vendorUrl;
+                return;
+              }
+              var err = document.getElementById('rsvpError');
+              if (!err) {
+                err = document.createElement('p');
+                err.id = 'rsvpError';
+                err.className = 's6-error';
+                err.textContent = 'RSVP gagal terkirim — coba lagi, atau pakai link undangan asli.';
+                rsvpForm.appendChild(err);
+              }
+              err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
         });
         qrDone.addEventListener('click', hideQrCard);
         qrBackdrop.addEventListener('click', function (e) {
