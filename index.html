@@ -1839,6 +1839,12 @@
             comment: rsvpWishes.value.trim(),
             guest: 1,
             key: null,
+            /* The vendor's update validation REQUIRES the guest code in
+               the payload (found 2026-12-05 via the live test: PUT
+               without it returns 422 "code tidak boleh kosong"). For a
+               registered guest this is their code; for a new guest it
+               stays null and the server assigns one. */
+            code: rsvpGuestCode,
             custom_feedback: '[]'
           };
           var rsvpUrl = rsvpGuestId
