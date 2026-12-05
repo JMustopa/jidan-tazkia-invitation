@@ -1814,7 +1814,7 @@
           e.preventDefault();
           closeAttend();
           var firstBad = null;
-          [rsvpName, rsvpPhone, rsvpWishes].forEach(function (el) {
+          [rsvpName, rsvpWishes].forEach(function (el) {
             var bad = !el.value.trim();
             markField(el, bad);
             if (bad && !firstBad) firstBad = el;
@@ -1838,7 +1838,7 @@
             id: rsvpGuestId, /* null for a new guest; vendor PUTs when id is set */
             invitation_id: INVITATION_ID,
             country_code: 62,
-            phone: rsvpPhone.value.trim(),
+            phone: rsvpPhone.value.trim() || '0000000000', /* Phone is optional in the clone (J, 2026-12-05): the vendor API rejects an empty phone ("WhatsApp tidak boleh kosong", must be 6-14 digits), so an empty field submits this dummy number. */
             name: rsvpName.value.trim(),
             group_name: rsvpGroup && rsvpGroup.value.trim() ? rsvpGroup.value.trim() : null, /* Grup field — J's Group_26 artwork (2026-12-05); lands in his dashboard's group column */
             attendance: rsvpAttend.value, /* "Hadir" | "Tidak Hadir" */
