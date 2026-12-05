@@ -38,7 +38,10 @@
         max-height: calc(100vw * 16 / 9);
         overflow: hidden;
         container-type: size;
-        background: #fdf8ef;
+        /* Sky tone sampled from the cover artwork's own sky (#b4dfe1):
+           fills the strip above the bottom-anchored cover on screens
+           taller than 16:9, replacing the old black letterbox bars. */
+        background: #b4dfe1;
         box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
       }
 
@@ -80,7 +83,10 @@
          the user's composed reference. */
       .section2 {
         position: absolute;
-        inset: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: min(100%, calc(100cqw * 16 / 9));
         overflow: hidden;
         background: #fdf8ef;
         /* Own stacking context above the BIO column, below the cover.
@@ -94,6 +100,7 @@
       }
       .stage.is-bio .section2 {
         transform: translateY(-103%);
+        transform: translateY(-103cqh);
         visibility: hidden;
         pointer-events: none;
         transition:
@@ -824,7 +831,7 @@
            the two sections cross-blend instead of meeting in a hard
            horizontal cut. The overlap zone only covers the RSVP
            section's empty hills area below its form. */
-        margin-top: -10%;
+        margin-top: -3.5%;
       }
       .s7-scene {
         position: relative;
@@ -832,8 +839,8 @@
         aspect-ratio: 2160 / 2362;
         overflow: hidden;
         background: #8cb671;
-        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%);
-        mask-image: linear-gradient(to bottom, transparent 0, #000 8%);
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 3%);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 3%);
       }
       .s7-layer { position: absolute; }
       .s7-layer img {
@@ -966,7 +973,13 @@
       /* ---------- Cover ---------- */
       .cover {
         position: absolute;
-        inset: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        /* Fixed 1080x1920 canvas anchored to the bottom: on screens
+           taller than 16:9 the approved composition keeps its exact
+           proportions and the space above it is the stage's sky. */
+        height: min(100%, calc(100cqw * 16 / 9));
         z-index: 3;
         transition:
           transform 0.9s cubic-bezier(0.72, 0, 0.18, 1),
@@ -975,6 +988,7 @@
       }
       .cover.is-open {
         transform: translateY(-103%);
+        transform: translateY(-103cqh);
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
