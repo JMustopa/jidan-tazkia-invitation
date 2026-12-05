@@ -816,13 +816,24 @@
         position: relative;
         width: 100%;
         overflow: hidden;
-        background: #8cb671;
+        background: transparent;
+        /* Seam blend (2026-12-05, J: the background looked "kepotong"
+           where the RSVP hills meet this section's sky): the section
+           is pulled up over the previous section's lower hills and
+           the scene's top fades in over them (see .s7-scene mask), so
+           the two sections cross-blend instead of meeting in a hard
+           horizontal cut. The overlap zone only covers the RSVP
+           section's empty hills area below its form. */
+        margin-top: -10%;
       }
       .s7-scene {
         position: relative;
         width: 100%;
         aspect-ratio: 2160 / 2362;
         overflow: hidden;
+        background: #8cb671;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 8%);
       }
       .s7-layer { position: absolute; }
       .s7-layer img {
